@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="description" content="Dowtube — Fast, clean media downloader & file converter for YouTube, Instagram Reels, WhatsApp, Twitter/X, Image to PDF, PDF to Word, and Audio conversion.">
+  <title>Dowtube — Media Downloader &amp; File Converter</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('dowtube_theme_v1') || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23dc2626'/%3E%3Cpath d='M32 15v23m0 0l-9-9m9 9l9-9M17 47h30' stroke='%23fff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#downloader" class="brand" data-nav="downloader" aria-label="Dowtube Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v11"></path>
+            <path d="M7.5 10.5L12 15l4.5-4.5"></path>
+            <path d="M5 19h14"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Dowtube</span>
+          <span class="brand-tag">Media &amp; Converter</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-tab is-active" data-tab="downloader">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Downloader</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="image-pdf">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Image → PDF</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="audio">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Audio</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="pdf-word">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>PDF → Word</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="history">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          <span>History</span>
+          <span class="nav-badge" id="desktopHistoryBadge">0</span>
+        </button>
+        <button type="button" class="nav-tab hidden" id="desktopAdminTab" data-tab="admin">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin</span>
+        </button>
+      </nav>
+
+      <!-- Header Right Controls -->
+      <div class="header-actions">
+        <div class="clock-pill" id="liveClock" aria-live="off" title="Current date, time, and year">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="clock-date" id="clockDate">--</span>
+          <span class="clock-sep" aria-hidden="true">•</span>
+          <span class="clock-time" id="clockTime">--:--:--</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="serverSettingsBtn" aria-label="Backend server settings" title="Server settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm auth-header-btn" id="headerSignInBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="auth-btn-label">Sign In</span>
+        </button>
+
+        <button type="button" class="account-chip hidden" id="headerAccountChip" aria-label="Open account menu">
+          <span class="account-avatar" id="headerAvatarText">U</span>
+          <span class="account-meta">
+            <span class="account-name" id="headerAccountName">User</span>
+            <span class="account-role" id="headerAccountRole">User</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Date/Time/Year Strip -->
+    <div class="mobile-clock-strip" aria-live="off">
+      <span id="mobileClockText">Loading date and time...</span>
+      <span class="status-dot-label" id="mobileModeStatus">Local Mode</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="app-main">
+    <!-- TAB 1: DOWNLOADER -->
+    <section class="panel is-active" id="panel-downloader" role="tabpanel" aria-label="Video and Audio Downloader">
+      <div class="page-intro">
+        <div>
+          <h1 class="page-title">Dowtube Media Downloader</h1>
+          <p class="page-subtitle">Paste a link from YouTube, Instagram Reels, WhatsApp, Twitter/X, Facebook, TikTok, or any direct media URL.</p>
+        </div>
+        <div class="connection-pill" id="connectionPill" title="Click to configure optional local server">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="connectionLabel">Browser Mode</span>
+        </div>
+      </div>
+
+      <!-- URL Input Card -->
+      <div class="card card-elevated">
+        <form id="urlForm" class="url-form" autocomplete="off">
+          <label for="mediaUrlInput" class="sr-only">Paste video or audio link</label>
+          <div class="url-input-wrap">
+            <span class="detected-chip" id="detectedChip" data-platform="generic">
+              <span id="detectedPlatformText">URL</span>
+            </span>
+            <input
+              type="url"
+              id="mediaUrlInput"
+              class="url-input"
+              placeholder="Paste YouTube, Instagram Reels, WhatsApp, Twitter/X, or direct media URL..."
+              required
+            >
+            <button type="button" class="btn-inline" id="pasteUrlBtn" title="Paste from clipboard">Paste</button>
+            <button type="button" class="btn-inline btn-clear hidden" id="clearUrlBtn" title="Clear URL" aria-label="Clear URL">✕</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="analyzeUrlBtn">Analyze Link</button>
+        </form>
+
+        <!-- Supported Platforms Grid -->
+        <div class="platform-bar" aria-label="Supported platforms">
+          <span class="platform-bar-label">Platforms:</span>
+          <button type="button" class="platform-chip" data-sample="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+            <span class="plat-dot yt"></span> YouTube
+          </button>
+          <button type="button" class="platform-chip" data-sample="https://www.instagram.com/reel/example123/">
+            <span class="plat-dot ig"></span> Instagram Reels
+          </button>
+          <button type="button" class="platform-chip" data-sample="https://status.whatsapp.com/video-status-sample">
+            <span class="plat-dot wa"></span> WhatsApp Status
+          </button>
+          <button type="button" class="platform-chip" data-sample="https://x.com/user/status/1234567890">
+            <span class="plat-dot tw"></span> Twitter / X
+          </button>
+          <button type="button" class="platform-chip" data-sample="https://www.facebook.com/watch/?v=123456789">
+            <span class="plat-dot fb"></span> Facebook
+          </button>
+          <button type="button" class="platform-chip" data-sample="https://www.tiktok.com/@creator/video/123456789">
+            <span class="plat-dot tt"></span> TikTok
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis Result Card -->
+      <div class="card hidden" id="analysisCard">
+        <div class="analysis-header">
+          <div class="media-thumb" id="mediaThumb">
+            <span class="thumb-platform" id="thumbPlatform">YT</span>
+            <span class="thumb-duration" id="thumbDuration">03:42</span>
+          </div>
+          <div class="media-meta">
+            <div class="meta-badges">
+              <span class="badge" id="resultPlatformBadge">YouTube</span>
+              <span class="badge badge-neutral" id="resultModeBadge">Requires Local Server</span>
+            </div>
+            <h2 class="media-title" id="resultTitle">Ready to download</h2>
+            <p class="media-url" id="resultUrl"></p>
+            <p class="media-note" id="resultNote"></p>
+          </div>
+        </div>
+
+        <div class="format-section">
+          <div class="segmented" role="tablist" aria-label="Download format type">
+            <button type="button" class="seg-btn is-active" data-dl-kind="video">Video (MP4)</button>
+            <button type="button" class="seg-btn" data-dl-kind="audio">Audio (MP3 / WAV)</button>
+          </div>
+
+          <div class="quality-grid" id="qualityGrid"></div>
+
+          <div class="analysis-footer">
+            <span class="hint-text" id="selectedFormatHint">Select a quality option to continue.</span>
+            <button type="button" class="btn btn-primary" id="startDownloadBtn">Download Selected</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Tools Strip -->
+      <div class="section-head">
+        <h2 class="section-title">All-in-One Converter Tools</h2>
+        <span class="section-meta">Works directly in your browser — no uploads to third parties</span>
+      </div>
+      <div class="tools-grid">
+        <button type="button" class="tool-tile" data-goto="image-pdf">
+          <div class="tool-icon red">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <div class="tool-body">
+            <h3>Image to PDF</h3>
+            <p>Combine JPG, PNG, WebP images into a clean A4 or Letter PDF.</p>
+          </div>
+        </button>
+
+        <button type="button" class="tool-tile" data-goto="audio">
+          <div class="tool-icon slate">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <div class="tool-body">
+            <h3>Audio Converter</h3>
+            <p>Convert audio or extract sound from video to lossless WAV, trim &amp; download.</p>
+          </div>
+        </button>
+
+        <button type="button" class="tool-tile" data-goto="pdf-word">
+          <div class="tool-icon blue">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <div class="tool-body">
+            <h3>PDF to Word</h3>
+            <p>Extract editable text from PDF files and download as a .docx document.</p>
+          </div>
+        </button>
+
+        <button type="button" class="tool-tile" data-goto="history">
+          <div class="tool-icon green">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          </div>
+          <div class="tool-body">
+            <h3>Download History</h3>
+            <p>Check timestamps, filter saved items, select multiple, and delete anytime.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Browser Mode Notice -->
+      <div class="info-banner">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>
+          <strong>Live Downloads &amp; Offline Converters:</strong> Image → PDF, Audio Conversion (including Video → Audio extraction), and PDF → Word run <strong>100% locally in your browser</strong> right now. Direct video extraction from YouTube, Instagram, WhatsApp, Twitter/X, Facebook, and TikTok requires connecting the included optional local server (<code>backend/server.py</code>) via Settings.
+        </div>
+      </div>
+
+      <!-- Recent Activity Preview -->
+      <div class="recent-wrap hidden" id="recentWrap">
+        <div class="section-head">
+          <h2 class="section-title">Recent History</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-goto="history">View All History →</button>
+        </div>
+        <div class="recent-list" id="recentHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: IMAGE TO PDF -->
+    <section class="panel" id="panel-image-pdf" role="tabpanel" aria-label="Image to PDF Converter">
+      <div class="page-intro">
+        <div>
+          <h1 class="page-title">Image to PDF Converter</h1>
+          <p class="page-subtitle">Upload multiple images, reorder pages, adjust size and margins, and export a single PDF document.</p>
+        </div>
+        <span class="badge badge-success">Runs Locally</span>
+      </div>
+
+      <div class="card">
+        <div class="dropzone" id="imgDropzone" tabindex="0" role="button" aria-label="Upload images">
+          <input type="file" id="imgFileInput" accept="image/*" multiple hidden>
+          <div class="dropzone-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p class="dropzone-title">Drop images here or click to browse</p>
+          <p class="dropzone-hint">Supports JPG, PNG, WebP, GIF, BMP • Works on Android &amp; Desktop</p>
+        </div>
+
+        <div class="options-row options-row-5">
+          <label class="field">
+            <span>Output File Name</span>
+            <input type="text" id="pdfFileName" class="input" value="dowtube-images" placeholder="document-name">
+          </label>
+          <label class="field">
+            <span>Page Size</span>
+            <select id="pdfPageSize" class="select">
+              <option value="a4">A4 (210 × 297 mm)</option>
+              <option value="letter">Letter (8.5 × 11 in)</option>
+              <option value="fit">Fit to Image</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Orientation</span>
+            <select id="pdfOrientation" class="select">
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Margin</span>
+            <select id="pdfMargin" class="select">
+              <option value="24">Small</option>
+              <option value="44">Normal</option>
+              <option value="0">None</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Image Quality</span>
+            <select id="pdfQuality" class="select">
+              <option value="0.88">Balanced (Recommended)</option>
+              <option value="0.95">High Quality</option>
+              <option value="0.65">Compact Size</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="imgListWrap" class="hidden">
+          <div class="list-toolbar">
+            <span id="imgCountText" class="muted-text">0 images selected</span>
+            <div class="btn-group">
+              <button type="button" class="btn btn-ghost btn-sm" id="addMoreImgsBtn">Add More</button>
+              <button type="button" class="btn btn-ghost btn-sm text-danger" id="clearImgsBtn">Clear All</button>
+            </div>
+          </div>
+          <div class="image-grid" id="imagePreviewGrid"></div>
+        </div>
+
+        <div class="card-footer">
+          <span class="hint-text" id="imgPdfStatus">Add at least one image to generate a PDF.</span>
+          <button type="button" class="btn btn-primary" id="convertImgPdfBtn" disabled>Convert &amp; Download PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AUDIO CONVERTER -->
+    <section class="panel" id="panel-audio" role="tabpanel" aria-label="Audio Converter">
+      <div class="page-intro">
+        <div>
+          <h1 class="page-title">Audio Converter &amp; Video-to-Audio</h1>
+          <p class="page-subtitle">Convert audio files or extract clean audio tracks from local videos into downloadable WAV format.</p>
+        </div>
+        <span class="badge badge-success">Runs Locally</span>
+      </div>
+
+      <div class="card">
+        <div class="dropzone" id="audioDropzone" tabindex="0" role="button" aria-label="Upload audio or video file">
+          <input type="file" id="audioFileInput" accept="audio/*,video/*" hidden>
+          <div class="dropzone-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <p class="dropzone-title">Drop an audio or video file here</p>
+          <p class="dropzone-hint">Supports MP3, WAV, M4A, OGG, FLAC, WebM, MP4</p>
+        </div>
+
+        <div id="audioWorkspace" class="hidden">
+          <div class="file-summary">
+            <div>
+              <h3 class="file-summary-name" id="audioFileName">--</h3>
+              <p class="muted-text" id="audioFileMeta">--</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="removeAudioBtn">Change File</button>
+          </div>
+
+          <audio id="audioPreviewPlayer" controls class="audio-player"></audio>
+
+          <div class="options-row">
+            <label class="field">
+              <span>Output Name</span>
+              <input type="text" id="audioOutName" class="input" placeholder="converted-audio">
+            </label>
+            <label class="field">
+              <span>Sample Rate</span>
+              <select id="audioSampleRate" class="select">
+                <option value="44100">44.1 kHz (Standard)</option>
+                <option value="48000">48 kHz (Studio / Video)</option>
+                <option value="22050">22.05 kHz (Compact)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Channels</span>
+              <select id="audioChannels" class="select">
+                <option value="2">Stereo (2ch)</option>
+                <option value="1">Mono (1ch)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Output Format</span>
+              <select id="audioFormat" class="select">
+                <option value="wav">WAV (16-bit PCM Lossless)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="options-row options-row-3">
+            <label class="field">
+              <span>Trim Start (sec)</span>
+              <input type="number" id="audioTrimStart" class="input" min="0" step="0.1" value="0">
+            </label>
+            <label class="field">
+              <span>Trim End (sec)</span>
+              <input type="number" id="audioTrimEnd" class="input" min="0" step="0.1" value="0">
+            </label>
+            <label class="field">
+              <span>Volume Boost (<span id="audioGainVal">100%</span>)</span>
+              <input type="range" id="audioGain" class="range" min="25" max="200" value="100">
+            </label>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <span class="hint-text" id="audioStatus">Upload an audio or video file to begin.</span>
+          <button type="button" class="btn btn-primary" id="convertAudioBtn" disabled>Convert &amp; Download Audio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PDF TO WORD -->
+    <section class="panel" id="panel-pdf-word" role="tabpanel" aria-label="PDF to Word Converter">
+      <div class="page-intro">
+        <div>
+          <h1 class="page-title">PDF to Word Converter</h1>
+          <p class="page-subtitle">Extract text from PDF documents, review or edit it directly, and download as a Word (.docx) file.</p>
+        </div>
+        <span class="badge badge-success">Runs Locally</span>
+      </div>
+
+      <div class="card">
+        <div class="dropzone" id="pdfDropzone" tabindex="0" role="button" aria-label="Upload PDF file">
+          <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden>
+          <div class="dropzone-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <p class="dropzone-title">Drop a PDF file here or click to browse</p>
+          <p class="dropzone-hint">Extracts selectable text into editable Word (.docx) or (.doc) format</p>
+        </div>
+
+        <div id="pdfWorkspace" class="hidden">
+          <div class="file-summary">
+            <div>
+              <h3 class="file-summary-name" id="pdfSourceName">--</h3>
+              <p class="muted-text" id="pdfSourceMeta">--</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="removePdfBtn">Change PDF</button>
+          </div>
+
+          <div class="options-row options-row-2">
+            <label class="field">
+              <span>Output File Name</span>
+              <input type="text" id="wordOutName" class="input" placeholder="converted-document">
+            </label>
+            <label class="field">
+              <span>Export Format</span>
+              <select id="wordExportFormat" class="select">
+                <option value="docx">Word Document (.docx)</option>
+                <option value="doc">Word Compatible (.doc)</option>
+                <option value="txt">Plain Text (.txt)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Extracted Content (editable before download)</span>
+            <textarea id="extractedTextArea" class="textarea" rows="10" placeholder="Extracted text will appear here..."></textarea>
+          </label>
+          <p class="field-hint" id="pdfExtractNote">Tip: Scanned image-only PDFs contain no embedded text stream and may require OCR.</p>
+        </div>
+
+        <div class="card-footer">
+          <span class="hint-text" id="pdfWordStatus">Upload a PDF file to extract and convert to Word.</span>
+          <button type="button" class="btn btn-primary" id="convertPdfWordBtn" disabled>Download Word File</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DOWNLOAD HISTORY -->
+    <section class="panel" id="panel-history" role="tabpanel" aria-label="Download History">
+      <div class="page-intro">
+        <div>
+          <h1 class="page-title">Download History <span class="count-pill" id="historyHeadingCount">0</span></h1>
+          <p class="page-subtitle">Check completed downloads and conversions with date, time, and year. Select items to delete anytime.</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary btn-sm" id="exportHistoryCsvBtn" disabled>Export CSV</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="deleteSelectedBtn" disabled>Delete Selected (<span id="selectedCount">0</span>)</button>
+          <button type="button" class="btn btn-ghost btn-sm text-danger" id="clearHistoryBtn" disabled>Clear All</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="history-toolbar">
+          <div class="filter-pills" role="tablist" aria-label="Filter history by type">
+            <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="video">Video</button>
+            <button type="button" class="filter-pill" data-filter="audio">Audio</button>
+            <button type="button" class="filter-pill" data-filter="image-pdf">Image → PDF</button>
+            <button type="button" class="filter-pill" data-filter="pdf-word">PDF → Word</button>
+          </div>
+          <input type="search" id="historySearch" class="input input-search" placeholder="Search history...">
+        </div>
+
+        <div class="history-select-bar hidden" id="historySelectBar">
+          <label class="checkbox-label">
+            <input type="checkbox" id="selectAllCheckbox">
+            <span>Select all visible items</span>
+          </label>
+          <span class="muted-text" id="visibleCountText">0 shown</span>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+
+        <div id="historyEmpty" class="empty-state">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          <h3 id="historyEmptyTitle">No download history yet</h3>
+          <p id="historyEmptyText">Downloaded media and converted files will be listed here with their exact date, time, and year.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="historyEmptyActionBtn" data-goto="downloader">Go to Downloader</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: ADMIN PANEL (Visible only when signed in as Admin) -->
+    <section class="panel" id="panel-admin" role="tabpanel" aria-label="Admin Management Panel">
+      <div class="page-intro">
+        <div>
+          <h1 class="page-title">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Admin Dashboard
+          </h1>
+          <p class="page-subtitle">Manage registered users, roles, account status, and all Dowtube download/conversion activity.</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary btn-sm" id="adminCreateUserBtn">+ Add User / Admin</button>
+          <button type="button" class="btn btn-ghost btn-sm text-danger" id="adminSignOutBtn">Sign Out</button>
+        </div>
+      </div>
+
+      <div id="adminGuardNotice" class="card hidden">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3>Administrator Sign-In Required</h3>
+          <p>Sign in with an Admin account to manage users and monitor Dowtube activity.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="openAdminLoginFromGuardBtn">Admin Login</button>
+        </div>
+      </div>
+
+      <div id="adminContentWrap">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Accounts</span>
+            <strong class="kpi-value" id="kpiTotalUsers">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Active Users</span>
+            <strong class="kpi-value text-success" id="kpiActiveUsers">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Admins</span>
+            <strong class="kpi-value" id="kpiAdmins">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total History Items</span>
+            <strong class="kpi-value" id="kpiTotalDownloads">0</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="admin-card-head">
+            <h2 class="section-title">Registered Accounts</h2>
+            <input type="search" id="adminUserSearch" class="input input-search" placeholder="Search name, email, role...">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th>Last Login</th>
+                  <th>Items</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTbody"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty hidden" id="adminUsersEmpty">No accounts match your search.</div>
+        </div>
+
+        <div class="card">
+          <div class="admin-card-head">
+            <h2 class="section-title">All Activity Log</h2>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="adminExportAllCsvBtn">Export CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm text-danger" id="adminClearAllHistoryBtn">Clear All Activity</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Owner</th>
+                  <th>Type</th>
+                  <th>Format</th>
+                  <th>Date &amp; Time</th>
+                </tr>
+              </thead>
+              <tbody id="adminActivityTbody"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty hidden" id="adminActivityEmpty">No download or conversion activity recorded yet.</div>
+        </div>
+
+        <div class="info-banner">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong id="adminAuthNoticeTitle">Local Auth Notice:</strong> <span id="adminAuthNoticeText">Accounts and roles are stored locally in this browser with salted SHA-256 password hashes. Connect <code>backend/server.py</code> in Settings to switch to SQLite + signed-token server auth.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Clean SaaS Style) -->
+  <footer class="app-footer footer-clean">
+    <div class="footer-clean-inner">
+      <div class="footer-clean-top">
+        <div class="footer-clean-brand">
+          <span class="brand-icon brand-icon-footer" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+          </span>
+          <div>
+            <strong class="footer-brand-name">Dowtube</strong>
+            <p class="footer-clean-tagline">Clean media downloads and local file converters, built for desktop and Android.</p>
+          </div>
+        </div>
+        <nav class="footer-clean-nav" aria-label="Footer navigation">
+          <button type="button" class="footer-clean-link" data-goto="downloader">Downloader</button>
+          <button type="button" class="footer-clean-link" data-goto="image-pdf">Image → PDF</button>
+          <button type="button" class="footer-clean-link" data-goto="audio">Audio</button>
+          <button type="button" class="footer-clean-link" data-goto="pdf-word">PDF → Word</button>
+          <button type="button" class="footer-clean-link" data-goto="history">History</button>
+          <button type="button" class="footer-clean-link" id="footerSupportBtn">Support</button>
+          <button type="button" class="footer-clean-link" id="footerPrivacyBtn">Privacy</button>
+        </nav>
+      </div>
+      <div class="footer-clean-bottom">
+        <a href="mailto:hello@dowtube.app" class="footer-clean-mail">hello@dowtube.app</a>
+        <span class="footer-clean-copy" id="footerDateYear">© 2026 Dowtube • Desktop &amp; Android Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation (Android Phone View) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="m-nav-item is-active" data-tab="downloader">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="m-nav-item" data-tab="image-pdf">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span>Img→PDF</span>
+    </button>
+    <button type="button" class="m-nav-item" data-tab="audio">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Audio</span>
+    </button>
+    <button type="button" class="m-nav-item" data-tab="pdf-word">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>PDF→Doc</span>
+    </button>
+    <button type="button" class="m-nav-item" data-tab="history">
+      <span class="m-icon-wrap">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span class="m-badge" id="mobileHistoryBadge">0</span>
+      </span>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <!-- Dowtube Chat Box Toggle -->
+  <button type="button" class="chat-fab" id="chatToggleBtn" aria-expanded="false" aria-controls="chatDrawer" aria-label="Open Dowtube Chat Box">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span class="chat-fab-label">Dowtube Chat</span>
+  </button>
+
+  <!-- Dowtube Chat Drawer -->
+  <aside class="chat-drawer hidden" id="chatDrawer" aria-label="Dowtube Assistant Chat Box">
+    <div class="chat-header">
+      <div class="chat-title-wrap">
+        <span class="chat-avatar" aria-hidden="true">D</span>
+        <div>
+          <h2 class="chat-title">Dowtube Assistant</h2>
+          <p class="chat-subtitle">Help for downloads, conversions &amp; history</p>
+        </div>
+      </div>
+      <div class="chat-head-btns">
+        <button type="button" class="icon-btn icon-btn-sm" id="chatClearBtn" title="Clear chat" aria-label="Clear chat">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        </button>
+        <button type="button" class="icon-btn icon-btn-sm" id="chatCloseBtn" title="Close chat" aria-label="Close chat">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+
+    <div class="chat-quick-actions" id="chatQuickActions">
+      <button type="button" class="quick-chip" data-prompt="Which platforms are supported?">Platforms</button>
+      <button type="button" class="quick-chip" data-prompt="How to convert image to PDF?">Image → PDF</button>
+      <button type="button" class="quick-chip" data-prompt="How to convert PDF to Word?">PDF → Word</button>
+      <button type="button" class="quick-chip" data-prompt="How to convert audio or extract from video?">Audio</button>
+      <button type="button" class="quick-chip" data-prompt="Show my download history status">My History</button>
+    </div>
+
+    <form id="chatForm" class="chat-input-bar" autocomplete="off">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Ask about Dowtube tools..." required>
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <!-- Auth Modal (User Login, Sign Up, Admin Login / Setup) -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card auth-modal-card">
+      <div class="modal-header">
+        <div class="auth-modal-brand">
+          <span class="brand-icon brand-icon-sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+          </span>
+          <h2 id="authModalTitle">Dowtube Account</h2>
+        </div>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-modal="authModal" aria-label="Close authentication modal">✕</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="auth-tab is-active" role="tab" data-auth-tab="login">User Login</button>
+        <button type="button" class="auth-tab" role="tab" data-auth-tab="signup">Sign Up</button>
+        <button type="button" class="auth-tab" role="tab" data-auth-tab="admin">Admin Login</button>
+      </div>
+
+      <div class="modal-body auth-modal-body">
+        <div class="auth-error hidden" id="authErrorBox" role="alert"></div>
+
+        <!-- USER LOGIN FORM -->
+        <form id="userLoginForm" class="auth-form" autocomplete="on">
+          <p class="auth-desc">Sign in to your Dowtube account to track your downloads and conversions.</p>
+          <label class="field">
+            <span>Email Address</span>
+            <input type="email" id="loginEmail" class="input" placeholder="you@example.com" required autocomplete="email">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" class="input" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <div class="auth-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="loginRemember" checked>
+              <span>Remember me</span>
+            </label>
+            <button type="button" class="link-btn" data-auth-tab="signup">Create account</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signUpForm" class="auth-form hidden" autocomplete="on">
+          <p class="auth-desc">Create a free Dowtube account on this device in seconds.</p>
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" id="signupName" class="input" placeholder="Your full name" required minlength="2" autocomplete="name">
+          </label>
+          <label class="field">
+            <span>Email Address</span>
+            <input type="email" id="signupEmail" class="input" placeholder="you@example.com" required autocomplete="email">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input type="password" id="signupPassword" class="input" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+              <button type="button" class="pw-toggle" data-toggle-pw="signupPassword" aria-label="Show password">Show</button>
+            </div>
+            <div class="pw-strength" aria-live="polite">
+              <div class="pw-strength-bar"><span id="pwStrengthFill"></span></div>
+              <span id="pwStrengthText" class="pw-strength-text"></span>
+            </div>
+          </label>
+          <label class="field">
+            <span>Confirm Password</span>
+            <div class="password-wrap">
+              <input type="password" id="signupConfirm" class="input" placeholder="Re-enter password" required minlength="6" autocomplete="new-password">
+              <button type="button" class="pw-toggle" data-toggle-pw="signupConfirm" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Create Dowtube Account</button>
+          <p class="auth-switch">Already have an account? <button type="button" class="link-btn" data-auth-tab="login">Sign In</button></p>
+        </form>
+
+        <!-- ADMIN LOGIN / FIRST-TIME SETUP -->
+        <div id="adminAuthPane" class="hidden">
+          <!-- First-time Admin Setup (only shown when no admin account exists yet) -->
+          <form id="adminSetupForm" class="auth-form hidden" autocomplete="off">
+            <div class="admin-callout">
+              <strong>First-Time Admin Setup:</strong> No administrator account exists yet on this device. Create your Admin account below to unlock the Admin Dashboard.
+            </div>
+            <label class="field">
+              <span>Admin Name</span>
+              <input type="text" id="adminSetupName" class="input" placeholder="Administrator" required minlength="2">
+            </label>
+            <label class="field">
+              <span>Admin Email</span>
+              <input type="email" id="adminSetupEmail" class="input" placeholder="admin@dowtube.local" required>
+            </label>
+            <label class="field">
+              <span>Admin Password</span>
+              <div class="password-wrap">
+                <input type="password" id="adminSetupPassword" class="input" placeholder="Create a strong password (min 6 chars)" required minlength="6" autocomplete="new-password">
+                <button type="button" class="pw-toggle" data-toggle-pw="adminSetupPassword" aria-label="Show password">Show</button>
+              </div>
+            </label>
+            <label class="field">
+              <span>Confirm Password</span>
+              <input type="password" id="adminSetupConfirm" class="input" placeholder="Confirm password" required minlength="6" autocomplete="new-password">
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Create Admin &amp; Sign In</button>
+          </form>
+
+          <!-- Standard Admin Login -->
+          <form id="adminLoginForm" class="auth-form hidden" autocomplete="on">
+            <div class="admin-callout admin-callout-shield">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Restricted to <strong>Administrator</strong> accounts. Standard users should use User Login.</span>
+            </div>
+            <label class="field">
+              <span>Admin Email</span>
+              <input type="email" id="adminLoginEmail" class="input" placeholder="admin@example.com" required autocomplete="email">
+            </label>
+            <label class="field">
+              <span>Admin Password</span>
+              <div class="password-wrap">
+                <input type="password" id="adminLoginPassword" class="input" placeholder="Enter admin password" required autocomplete="current-password">
+                <button type="button" class="pw-toggle" data-toggle-pw="adminLoginPassword" aria-label="Show password">Show</button>
+              </div>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="adminLoginRemember" checked>
+              <span>Keep admin session signed in</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Sign In as Admin</button>
+          </form>
+        </div>
+
+        <p class="auth-footnote" id="authFootnote">Passwords are stored locally using salted SHA-256 hashing. Connect backend/server.py in Settings for SQLite server auth.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile / Account Menu Modal -->
+  <div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="profileModalTitle">My Account</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-modal="profileModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-head">
+          <div class="profile-avatar-lg" id="profileAvatarLg">U</div>
+          <div>
+            <h3 class="profile-name" id="profileName">—</h3>
+            <p class="muted-text" id="profileEmail">—</p>
+            <span class="badge" id="profileRoleBadge">User</span>
+          </div>
+        </div>
+        <div class="profile-meta-list">
+          <div class="profile-meta-row">
+            <span>Member Since</span>
+            <strong id="profileJoined">—</strong>
+          </div>
+          <div class="profile-meta-row">
+            <span>Last Login</span>
+            <strong id="profileLastLogin">—</strong>
+          </div>
+          <div class="profile-meta-row">
+            <span>Saved History Items</span>
+            <strong id="profileHistoryCount">0</strong>
+          </div>
+        </div>
+
+        <details class="profile-settings-details" id="profileSettingsDetails">
+          <summary>Edit Name or Change Password</summary>
+          <div class="profile-settings-body">
+            <div class="auth-error hidden" id="profileErrorBox" role="alert"></div>
+            <form id="profileNameForm" class="profile-mini-form">
+              <label class="field">
+                <span>Display Name</span>
+                <div class="inline-form-row">
+                  <input type="text" id="profileNameInput" class="input" required minlength="2" placeholder="Your name">
+                  <button type="submit" class="btn btn-secondary btn-sm">Save</button>
+                </div>
+              </label>
+            </form>
+            <form id="profilePasswordForm" class="profile-mini-form">
+              <label class="field">
+                <span>Current Password</span>
+                <input type="password" id="profCurPw" class="input" required autocomplete="current-password" placeholder="Current password">
+              </label>
+              <label class="field">
+                <span>New Password</span>
+                <input type="password" id="profNewPw" class="input" required minlength="6" autocomplete="new-password" placeholder="Min 6 characters">
+              </label>
+              <label class="field">
+                <span>Confirm New Password</span>
+                <input type="password" id="profConfPw" class="input" required minlength="6" autocomplete="new-password" placeholder="Re-enter new password">
+              </label>
+              <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+            </form>
+          </div>
+        </details>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="profileOpenAdminBtn">Admin Dashboard</button>
+        <div class="btn-group">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="profileModal">Close</button>
+          <button type="button" class="btn btn-danger btn-sm" id="profileSignOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Add User/Admin Modal -->
+  <div class="modal-backdrop hidden" id="adminCreateModal" role="dialog" aria-modal="true" aria-labelledby="adminCreateModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="adminCreateModalTitle">Create Account</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-modal="adminCreateModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="adminCreateForm">
+        <div class="modal-body">
+          <div class="auth-error hidden" id="adminCreateError" role="alert"></div>
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" id="acName" class="input" required minlength="2" placeholder="Full name">
+          </label>
+          <label class="field">
+            <span>Email Address</span>
+            <input type="email" id="acEmail" class="input" required placeholder="user@example.com">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="acPassword" class="input" required minlength="6" placeholder="Min 6 characters" autocomplete="new-password">
+          </label>
+          <label class="field">
+            <span>Role</span>
+            <select id="acRole" class="select">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="adminCreateModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Server Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">Local Backend Settings</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-modal="settingsModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">
+          All file converters (Image → PDF, Audio → WAV, PDF → Word) work directly in your browser. To enable live stream extraction from YouTube, Instagram Reels, WhatsApp, Twitter/X, Facebook, and TikTok, run the included <code>backend/server.py</code> and enter its URL below.
+        </p>
+        <label class="field">
+          <span>Backend API URL</span>
+          <input type="url" id="backendUrlInput" class="input" placeholder="http://127.0.0.1:8000">
+        </label>
+        <div class="modal-status" id="backendTestStatus">Not connected — running in Browser Mode.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="disconnectBackendBtn">Use Browser Mode</button>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary btn-sm" id="testBackendBtn">Test Connection</button>
+          <button type="button" class="btn btn-primary btn-sm" id="saveBackendBtn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle">Confirm Action</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-modal="confirmModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage">Are you sure?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmModalOkBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/converters.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
